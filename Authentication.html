@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Authentication</title>
+    <style>
+        body{
+             height: 100vh;
+                width: 100vw;
+                margin: 0;
+                padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 32px;
+        }
+
+        form{
+            border: 1px solid black;
+            padding:20px;
+        }
+        input{
+            font-size: 32px;
+        }
+
+        .hide{
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- //signup -->
+
+    <form class="" id="form" >
+        <label for="name">Name</label>
+        <input type="text" id="name">
+        <br/>
+
+        <label for="email"> Email</label>
+        <input type="email"  id="email">
+        <br>
+
+        <label for="password">Password</label>
+        <input type="password" name="" id="password">
+        <br>
+        <input type="submit" value="signup">
+    </form>
+
+
+    <!-- login -->
+
+    <form id="login-form" class="hide">
+        <label for="email">Email</label>
+        <input type="email" name="" id="login-email">
+        <br>
+        <label for="password">Password</label>
+        <input type="password" name="" id="login-password">
+        <br>
+        <input type="submit" value="submit">
+    </form>
+
+    <script>
+        const form = document.getElementById("form");
+        const loginForm = document.getElementById("login-form");
+
+        //signup    
+        form.addEventListener("submit", (e)=>{
+            e.preventDefault();
+
+            const body = {
+                name : e.target[0].value,
+                email : e.target[1].value,
+                password : e.target[2].value
+            }
+            console.log(body);
+
+
+
+            const options = {
+                "method" : "POST",
+                "body" : JSON.stringify(body),
+                "headers" : {
+                "Content-Type" : "application/json"
+                }
+                
+            }
+
+            fetch("https://instagram-express-app.vercel.app/api/auth/signup", options).then((data)=>{
+                console.log(data, "data from fetch")
+                return data.json()
+            })
+
+            .then((jsondata)=>{
+                console.log(jsondata, "dtata from jsondata")
+                form.classList.add('hide')
+                loginForm.classList.remove("hide")
+            })
+            .catch((err)=>{
+                console.log(err )
+            })
+        })
+
+
+        //login
+        loginForm.addEventListener("submit", (e)=>{
+            e.preventDefault();
+
+            const body = {
+                email : e.target[0].value,
+                password : e.target[1].value
+            }
+
+            const options = {
+                "method" : "POST",
+                "headers" : {
+                    "Content-Type" : "application/json"
+                },
+                "body" : JSON.stringify(body)
+            }
+
+            fetch("https://instagram-express-app.vercel.app/api/auth/login", options).then((data)=>{
+                return data.json()
+            }).then((jsondata)=>{
+                console.log(jsondata, "jsondata");
+
+                window.location.href = "home.html";
+                localStorage.setItem("token", jsondata.data.token)
+                localStorage.setItem("name", jsondata.data.name)
+            }).catch(err=>console.log(err))
+
+        })
+    </script>
+</body>
+</html>

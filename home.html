@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>
+        hey you are now loged in!!!!!
+    </h1>
+    <h2 id="welcome"></h2>
+    <button onclick="getZukuMessage()">GET RANDOM MESSAGE</button>
+    <p id="message"></p>
+    <button id="logout">LOGOUT</button>
+
+    <script>
+        const welcome = document.getElementById("welcome");
+        const message = document.getElementById("message");
+        const logout = document.getElementById("logout");
+
+        welcome.innerText = `WELCOME ${localStorage.getItem("name")}`
+        
+
+        function getZukuMessage(){
+            fetch("https://instagram-express-app.vercel.app/api/auth/zuku",
+                {"headers" : {"Authorization" : `Bearer ${localStorage.getItem("token")}`}}
+            ).then(data=>data.json()).then((jsonData)=>{
+                console.log(jsonData, "zuku message");
+                message.innerText = jsonData.data.message
+            }).catch((err)=>{
+                console.log(err);
+            })
+        }
+
+
+        logout.addEventListener("click", ()=>{
+            window.location.href = "Authentication.html";
+        })
+
+    </script>
+</body>
+</html>
